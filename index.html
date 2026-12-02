@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NJS Evergreen Creator Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=Cormorant:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday working brief for creators: warm, honest, skimmable
+   IDEA the NJS box and its question cards: deep green lid, cream cards, gold foil
+   PICTURE real creator video stills set like cards fanned across the green masthead
+   COLOUR Deep Green #1B3521 dominant, Cream #F5F1EB ground, Soft Gold #EBCB74 accent, black text
+   TYPE Playfair Display headings, Inter body, Cormorant italic for scripture
+   LAYOUT green masthead (text + card stills), then cream sections in two columns, stacking under 760px */
+:root{color-scheme:light dark;
+--green:#1B3521;--cream:#F5F1EB;--gold:#EBCB74;
+--bg:light-dark(#F5F1EB,#0f1c12);
+--alt:light-dark(#F0EDE6,#132317);
+--surface:light-dark(#FFFFFF,#18291c);
+--ink:light-dark(#1B3521,#F5F1EB);
+--ink2:light-dark(#6C7A6F,#c3cbc2);
+--line:light-dark(rgba(27,53,33,.14),rgba(245,241,235,.14));
+--head:light-dark(#1B3521,#F5F1EB);
+--goldtxt:light-dark(#766137,#DCCB8F);
+--dotint:light-dark(rgba(220,203,143,.22),rgba(220,203,143,.10));
+--donttint:light-dark(rgba(150,40,30,.06),rgba(220,120,100,.08));
+--dont:light-dark(#9a2d1f,#e9a08f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+
+/* masthead */
+.mast{background:var(--green);color:var(--cream);padding-block:clamp(32px,5vw,64px) clamp(28px,4vw,52px)}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.logo{width:150px;margin-bottom:26px}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:10px}
+.mast h1{font-size:clamp(36px,5.2vw,58px);color:var(--cream)}
+.mast .sub{margin-top:14px;font-size:17px;max-width:48ch;color:rgba(245,241,235,.86)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid rgba(220,203,143,.5);border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:var(--cream)}
+.links a small{font-weight:400;color:rgba(245,241,235,.7);font-size:13px}
+.links a:hover,.links a:focus-visible{background:rgba(220,203,143,.16);outline:none}
+.deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:26px;background:rgba(220,203,143,.35);border:1px solid rgba(220,203,143,.35);border-radius:10px;overflow:hidden}
+.deal div{background:var(--green);padding:12px 14px}
+.deal dt{font-size:13px;color:var(--gold)}
+.deal dd{margin:2px 0 0;font-weight:600;font-size:15px}
+.fan{position:relative;height:clamp(340px,38vw,470px)}
+.fan figure{position:absolute;margin:0;width:46%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:3px solid var(--cream);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);background:#000}
+.fan figure img{width:100%;height:100%;object-fit:cover}
+.fan .f1{left:4%;top:6%;transform:rotate(-6deg)}
+.fan .f2{right:4%;top:0;transform:rotate(5deg)}
+.fan figcaption{position:absolute;left:8px;bottom:8px;background:var(--cream);color:var(--green);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+
+/* nav */
+.toc{background:var(--surface);border-bottom:1px solid var(--line)}
+.toc ol{list-style:none;margin:0 auto;padding:10px max(5vw,16px);max-width:1180px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc li{flex:none}
+.toc a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.toc a b{color:var(--goldtxt);margin-right:6px;font-weight:600}
+.toc a:hover,.toc a:focus-visible{background:var(--dotint);color:var(--ink);outline:none}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+
+/* sections */
+section{padding-block:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+.alt{background:var(--alt)}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.num{font-family:'Playfair Display',serif;font-style:italic;color:var(--goldtxt);font-size:20px}
+.head h2{font-size:clamp(28px,3.6vw,38px);color:var(--head)}
+.lede{color:var(--ink2);max-width:62ch;margin-bottom:26px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card{background:var(--surface)}
+
+/* about */
+.tagline{font-family:'Playfair Display',serif;font-size:clamp(21px,2.4vw,26px);line-height:1.3;color:var(--head);margin-bottom:18px}
+.facts{display:grid;gap:0}
+.fact{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.fact:first-child{border-top:0;padding-top:0}
+.fact b{font-weight:600;color:var(--ink2);font-size:14px}
+.verse{margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--green);color:var(--cream)}
+.verse q{display:block;font-family:Cormorant,Georgia,serif;font-style:italic;font-size:22px;line-height:1.3;color:var(--gold);quotes:none}
+.verse span{display:block;margin-top:6px;font-size:13px;color:rgba(245,241,235,.75)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.lv{border-radius:10px;padding:14px 12px;background:var(--green);color:var(--cream);text-align:left}
+.lv:nth-child(2){background:#2b4a32}
+.lv:nth-child(3){background:#3d6345}
+.lv small{display:block;font-size:12px;color:var(--gold)}
+.lv b{font-family:'Playfair Display',serif;font-size:19px;font-weight:700}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pts li{padding-left:22px;position:relative;font-size:15px}
+.pts li::before{content:"";position:absolute;left:2px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.pts b{color:var(--head)}
+
+/* musts */
+.musts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.must{border-top:3px solid var(--gold);padding:18px 4px 0}
+.must .n{font-family:'Playfair Display',serif;font-size:40px;line-height:1;color:var(--goldtxt)}
+.must h3{font-size:20px;margin:10px 0 8px;color:var(--head)}
+.must p{font-size:15px;color:var(--ink2)}
+.say{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.say .card h4{font-family:Inter,sans-serif;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.say .line{font-family:'Playfair Display',serif;font-size:21px;color:var(--head);line-height:1.3}
+
+/* hooks */
+.rule{display:flex;gap:10px;align-items:center;background:var(--green);color:var(--cream);border-radius:10px;padding:12px 16px;font-size:15px;margin-bottom:22px}
+.rule b{color:var(--gold)}
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.hg h3{font-family:Inter,sans-serif;font-size:15px;font-weight:700;color:var(--head);margin-bottom:10px}
+.hg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hook{width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.hook:hover,.hook:focus-visible{border-color:var(--gold);outline:none}
+.hook .cp{flex:none;font-size:12px;color:var(--goldtxt);font-weight:600}
+.hook.done .cp{color:var(--head)}
+.label-ex{display:inline-block;background:#fff;color:#111;font-weight:700;font-size:13px;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.note{font-size:13px;color:var(--ink2);margin-top:14px}
+
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fmt{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.vid{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line);align-self:start}
+.vid video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.snd{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(27,53,33,.82);cursor:pointer;display:grid;place-items:center}
+.snd::before{content:"";width:18px;height:18px;background:#F5F1EB;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9v6h4l5 5V4L8 9H4z'/%3E%3Cpath d='M16 9l5 5M21 9l-5 5' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.snd[aria-pressed=true]::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9v6h4l5 5V4L8 9H4z'/%3E%3Cpath d='M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.snd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fmt .by{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.fmt .by a{color:var(--goldtxt);text-underline-offset:3px;display:inline-block;padding-block:4px}
+.fmt .by a:hover,.fmt .by a:focus-visible{color:var(--head)}
+.more .mi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.more .mi b{display:block;color:var(--head);font-size:15px}
+.more .mi span{font-size:13px;color:var(--ink2)}
+.fmt .tag{font-size:13px;font-weight:600;color:var(--goldtxt)}
+.fmt h3{font-size:22px;color:var(--head);margin:2px 0 6px}
+.fmt h4{font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:var(--ink2);margin:10px 0 4px}
+.fmt p{font-size:15px}
+.yours{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--dotint);font-size:14px}
+.yours b{color:var(--head)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.more a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);min-height:44px}
+.more a:hover,.more a:focus-visible{border-color:var(--gold);outline:none}
+.more b{display:block;color:var(--head);font-size:15px}
+.more span{font-size:13px;color:var(--ink2)}
+.reject{margin-top:18px;padding:12px 16px;border-radius:10px;background:var(--donttint);font-size:15px}
+.reject b{color:var(--dont)}
+
+/* dos */
+.dodont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.col{border-radius:14px;padding:22px;border:1px solid var(--line)}
+.col.do{background:var(--dotint)}
+.col.dont{background:var(--donttint)}
+.col h3{font-size:22px;margin-bottom:12px;color:var(--head)}
+.col.dont h3{color:var(--dont)}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.col li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px}
+.col .mk{font-weight:700;color:var(--goldtxt)}
+.col.dont .mk{color:var(--dont)}
+.tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.tags a{padding:6px 12px;border-radius:999px;background:var(--green);color:var(--cream);text-decoration:none;font-weight:600;font-size:13px}
+
+/* keywords */
+.kw{display:flex;flex-wrap:wrap;gap:8px}
+.kw button{font:inherit;font-size:14px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.kw button.req{background:var(--green);color:var(--cream);border-color:var(--green);font-weight:600}
+.kw button:hover,.kw button:focus-visible{border-color:var(--gold);outline:none}
+.kw button.done{border-color:var(--gold)}
+.btn{margin-top:14px;font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--green);color:var(--cream);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* checklist */
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:15px;cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:#1B3521;flex:none}
+.check:has(input:checked){border-color:var(--gold)}
+.check:has(input:checked) span{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--gold)}
+.ck-head{font-size:14px;font-weight:700;color:var(--ink2);margin:16px 0 8px}
+.ck-head:first-child{margin-top:0}
+.progress{margin-top:14px;font-weight:600;color:var(--head)}
+.tips{display:grid;gap:14px}
+.tips h4{font-family:Inter,sans-serif;font-size:14px;font-weight:700;color:var(--head);margin-bottom:4px}
+.tips p{font-size:15px;color:var(--ink2)}
+.times{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.times b{color:var(--head)}
+
+footer{background:var(--green);color:var(--cream);padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer p{font-size:15px;color:rgba(245,241,235,.85)}
+footer .big{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);color:var(--cream)}
+footer .big i{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--green);color:var(--cream);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+@media(max-width:900px){.formats{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
+@media(max-width:760px){.mast .wrap,.two,.dodont,.say{grid-template-columns:1fr}.musts{grid-template-columns:1fr}.fan{height:340px;max-width:420px;width:100%;margin-inline:auto}}
+@media(max-width:480px){.fmt{grid-template-columns:1fr}.vid{width:min(100%,260px)}.fact{grid-template-columns:1fr;gap:2px}.levels{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+<div class="wrap">
+<div>
+<img class="logo" src="njs-logo.png" alt="Not Just Sundays">
+<p class="kicker">Evergreen creator content brief</p>
+<h1>Film the real conversation, not the box.</h1>
+<p class="sub">What to show, say and skip.</p>
+<div class="links">
+<a href="https://notjustsundays.co/" target="_blank" rel="noopener">Website <small>notjustsundays.co</small></a>
+<a href="https://www.tiktok.com/@notjustsundayss" target="_blank" rel="noopener">TikTok <small>@notjustsundayss</small></a>
+<a href="https://www.instagram.com/notjustsundays" target="_blank" rel="noopener">Instagram <small>@notjustsundays</small></a>
+</div>
+<dl class="deal">
+<div><dt>You earn</dt><dd>15% commission</dd></div>
+<div><dt>Your audience gets</dt><dd>10% off</dd></div>
+<div><dt>Post on</dt><dd>Instagram + TikTok</dd></div>
+<div><dt>Length</dt><dd>30–60 seconds</dd></div>
+</dl>
+</div>
+<div class="fan" aria-hidden="true">
+<figure class="f1"><img src="poster-friends.jpg" alt=""><figcaption>Real people playing</figcaption></figure>
+<figure class="f2"><img src="hero-box.jpg" alt=""><figcaption>The game, up close</figcaption></figure>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="In this brief">
+<ol>
+<li><a href="#about"><b>01</b>What is NJS?</a></li>
+<li><a href="#musts"><b>02</b>Must include</a></li>
+<li><a href="#talking"><b>03</b>Talking points</a></li>
+<li><a href="#hooks"><b>04</b>Hooks</a></li>
+<li><a href="#formats"><b>05</b>Formats + examples</a></li>
+<li><a href="#dos"><b>06</b>Do’s &amp; don’ts</a></li>
+<li><a href="#keywords"><b>07</b>Hashtags + keywords</a></li>
+<li><a href="#post"><b>08</b>Before you post</a></li>
+</ol>
+</nav>
+
+<main>
+<section id="about"><div class="wrap">
+<div class="head"><span class="num">01</span><h2>What is Not Just Sundays?</h2></div>
+<div class="two" style="margin-top:18px">
+<div>
+<p class="tagline">A faith-based card game for the talks you don’t have after church.</p>
+<div class="verse"><q>“Not forsaking the assembling of ourselves together… but exhorting one another.”</q><span>Hebrews 10:25 (KJV), the verse NJS is built on</span></div>
+</div>
+<div class="card facts">
+<div class="fact"><b>Category</b><span>Christian conversation card game</span></div>
+<div class="fact"><b>Who it’s for</b><span>Christians 18–35: couples, friends, small groups, families</span></div>
+<div class="fact"><b>Price</b><span>$34, with bundles up to 30% off</span></div>
+<div class="fact"><b>Where to buy</b><span><a href="https://notjustsundays.co/" target="_blank" rel="noopener">notjustsundays.co</a> or TikTok Shop</span></div>
+<div class="fact"><b>Similar to</b><span>We’re Not Really Strangers, but for faith</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="musts" class="alt"><div class="wrap">
+<div class="head"><span class="num">02</span><h2>Must include</h2></div>
+<p class="lede">Miss one and it doesn’t count.</p>
+<div class="musts">
+<div class="must"><p class="n">1</p><h3>Faith in your hook</h3><p>Mention faith, God, Jesus or Christianity on screen.</p></div>
+<div class="must"><p class="n">2</p><h3>Real people playing</h3><p>Your face on camera, playing with your people.</p></div>
+<div class="must"><p class="n">3</p><h3>A card, up close</h3><p>Read one out loud. Let the answer play.</p></div>
+</div>
+<div class="say">
+<div class="card"><h4>Close with</h4><p class="line">“Shop notjustsundays.co” or “Link in bio”</p><p class="note" style="margin-top:8px">+ your 10% off code</p></div>
+<div class="card"><h4>Tag + hashtag, every post</h4><p class="line">@notjustsundays (IG) · @notjustsundayss (TikTok) · #njsfamily</p></div>
+</div>
+</div></section>
+
+<section id="talking"><div class="wrap">
+<div class="head"><span class="num">03</span><h2>Talking points</h2></div>
+<p class="lede">Pick 1–2. Say it like you’d tell a friend.</p>
+<div class="two">
+<div>
+<p style="font-weight:600;margin-bottom:8px">165 questions, three levels that build</p>
+<div class="levels">
+<div class="lv"><small>Level 1</small><b>Laughter</b></div>
+<div class="lv"><small>Level 2</small><b>Honesty</b></div>
+<div class="lv"><small>Level 3</small><b>Encounter</b></div>
+</div>
+<p style="color:var(--ink2);font-size:15px">Starts light, goes deep. Show that shift.</p>
+</div>
+<ul class="pts card">
+<li><b>Makes faith talk easy.</b> A safe space to go deeper.</li>
+<li><b>For your people.</b> Couples, friends, small groups, family.</li>
+<li><b>Gives back.</b> 10% of profit to churches and missions.</li>
+<li><b>Your story.</b> What did it open up for you?</li>
+</ul>
+</div>
+</div></section>
+
+<section id="hooks" class="alt"><div class="wrap">
+<div class="head"><span class="num">04</span><h2>Hooks to steal</h2></div>
+<p class="lede">Tap to copy. Only use what’s true for you.</p>
+<div class="rule"><span>Must mention <b>faith, God, Jesus or Christianity</b>.</span></div>
+<div class="hooks" id="hooks-list"></div>
+</div></section>
+
+<section id="formats"><div class="wrap">
+<div class="head"><span class="num">05</span><h2>Pick a format</h2></div>
+<p class="lede">Real NJS creator videos. Hover to play, tap for sound.</p>
+<div class="formats">
+
+<article class="fmt">
+<div class="vid"><video src="vid-explainer.mp4" poster="poster-explainer.jpg" muted loop playsinline preload="metadata" aria-label="@skylarprays talking to camera about Not Just Sundays"></video><button type="button" class="snd" aria-label="Turn sound on" aria-pressed="false"></button></div>
+<div>
+<span class="tag">Format A · 23 sec</span>
+<h3>Product explainer</h3>
+<p class="by"><a href="https://www.instagram.com/skylarprays/" target="_blank" rel="noopener">@skylarprays</a> · <a href="https://www.instagram.com/skylarprays/" target="_blank" rel="noopener">Watch on Instagram ↗</a></p>
+<p>Talk to camera. Callout hook, the 3 levels in one line, then read a card.</p>
+<p class="yours"><b>Make it yours:</b> who are you playing with?</p>
+</div>
+</article>
+
+<article class="fmt">
+<div class="vid"><video src="vid-testimonial.mp4" poster="poster-testimonial.jpg" muted loop playsinline preload="metadata" aria-label="@minton__jr reviewing Not Just Sundays cards in his kitchen"></video><button type="button" class="snd" aria-label="Turn sound on" aria-pressed="false"></button></div>
+<div>
+<span class="tag">Format B · 62 sec</span>
+<h3>Testimonial</h3>
+<p class="by"><a href="https://www.instagram.com/minton__jr/" target="_blank" rel="noopener">@minton__jr</a> · <a href="https://www.instagram.com/reel/DgDcBj-xe_8/" target="_blank" rel="noopener">Watch on Instagram ↗</a></p>
+<p>Box in hand. Read a few cards, react honestly.</p>
+<p class="yours"><b>Make it yours:</b> the card that got you.</p>
+</div>
+</article>
+
+<article class="fmt">
+<div class="vid"><video src="vid-friends.mp4" poster="poster-friends.jpg" muted loop playsinline preload="metadata" aria-label="@njseddie and friends playing Not Just Sundays outside"></video><button type="button" class="snd" aria-label="Turn sound on" aria-pressed="false"></button></div>
+<div>
+<span class="tag">Format C · 32 sec</span>
+<h3>IRL with friends</h3>
+<p class="by"><a href="https://www.instagram.com/njseddie/" target="_blank" rel="noopener">@njseddie</a> · <a href="https://www.instagram.com/reel/DgE0eiYv0Hz/" target="_blank" rel="noopener">Watch on Instagram ↗</a></p>
+<p>Film your group playing. Questions on screen, real laughs.</p>
+<p class="yours"><b>Make it yours:</b> start funny, end deep.</p>
+</div>
+</article>
+
+<article class="fmt">
+<div class="vid"><video src="vid-street.mp4" poster="poster-street.jpg" muted loop playsinline preload="metadata" aria-label="@njseddie asking a stranger a card question on the street"></video><button type="button" class="snd" aria-label="Turn sound on" aria-pressed="false"></button></div>
+<div>
+<span class="tag">Format D · 49 sec</span>
+<h3>Street interview</h3>
+<p class="by"><a href="https://www.instagram.com/njseddie/" target="_blank" rel="noopener">@njseddie</a> · <a href="https://www.instagram.com/reel/DfVeho5SF-h/" target="_blank" rel="noopener">Watch on Instagram ↗</a></p>
+<p>Ask a stranger one card question. Let them answer.</p>
+<p class="yours"><b>Make it yours:</b> pick a deep one.</p>
+</div>
+</article>
+
+</div>
+<div class="more">
+<div class="mi"><b>Comment response</b><span>Reply to a comment with a video</span></div>
+<a href="https://www.instagram.com/reels/DWkLdwRkgXn/" target="_blank" rel="noopener"><b>Curiosity hook ↗</b><span>Open on a question they can’t skip</span></a>
+<a href="https://www.instagram.com/p/DGLsbnTs3UR/" target="_blank" rel="noopener"><b>How well do you know your partner? ↗</b><span>Quiz each other</span></a>
+</div>
+<p class="reject"><b>Not accepted:</b> faceless, product-only or sale-focused videos.</p>
+</div></section>
+
+<section id="dos" class="alt"><div class="wrap">
+<div class="head"><span class="num">06</span><h2>Do’s &amp; don’ts</h2></div>
+<div class="dodont" style="margin-top:18px">
+<div class="col do"><h3>Do</h3><ul>
+<li><span class="mk">+</span><span>Subtitles. Most watch on mute.</span></li>
+<li><span class="mk">+</span><span>Bring in faith naturally.</span></li>
+<li><span class="mk">+</span><span>Cards close up, not backwards.</span></li>
+<li><span class="mk">+</span><span>Share your real experience.</span></li>
+<li><span class="mk">+</span><span>Hook with text, zooms or sound fx.</span></li>
+<li><span class="mk">+</span><span>Good light. Faces and cards clear.</span></li>
+<li><span class="mk">+</span><span>30–60 seconds.</span></li>
+</ul></div>
+<div class="col dont"><h3>Don’t</h3><ul>
+<li><span class="mk">−</span><span>Over-explain. Show, don’t tell.</span></li>
+<li><span class="mk">−</span><span>Stage it like an ad.</span></li>
+<li><span class="mk">−</span><span>Sound scripted or salesy.</span></li>
+<li><span class="mk">−</span><span>Use “churchy” or judgy language.</span></li>
+<li><span class="mk">−</span><span>Lead with a discount.</span></li>
+<li><span class="mk">−</span><span>Trash other brands.</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="keywords"><div class="wrap">
+<div class="head"><span class="num">07</span><h2>Hashtags + keywords</h2></div>
+<p class="lede">Use 8–12. #njsfamily is required. Tap to copy.</p>
+<div class="kw" id="kw"></div>
+<button class="btn" type="button" id="kw-all">Copy all hashtags</button>
+</div></section>
+
+<section id="post" class="alt"><div class="wrap">
+<div class="head"><span class="num">08</span><h2>Before you post</h2></div>
+<div class="two" style="margin-top:22px">
+<div>
+<div class="checks" id="checks"></div>
+<p class="progress" id="progress" aria-live="polite"></p>
+</div>
+<div class="card tips">
+<div><h4>When to post</h4>
+<div class="times"><b>TikTok</b><span>7–10pm ET</span><b>Instagram</b><span>6–9am, 12–2pm or 7–9pm</span></div></div>
+<div><h4>After you post</h4><p>Reply to comments. Point fans to your link.</p></div>
+<div><h4>Ad codes</h4><p>Send them when we ask. <a href="https://airtable.com/appkJhltkcrc0xE8w/pagcCOsayhnSLK6fO/" target="_blank" rel="noopener">Submit ↗</a> · <a href="https://thumbstopcollective.notion.site/p/How-to-Generate-Ad-Codes-34478619706b80c6b884ddb72d41a697" target="_blank" rel="noopener">How to ↗</a></p></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer>
+<div class="wrap">
+<p class="big">Faith was never meant to be lived <i>alone.</i></p>
+<p>Questions? Reply to the person who sent you this brief.</p>
+</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const hooks=[
+ {g:'Emotional',h:[
+  'i didn’t expect a card game to make me cry 😭 #christianity',
+  'this ONE question made me think deeper about my faith 🥺🙏',
+  'we talked about this for 3 hours and fell in love all over again']},
+ {g:'Callout',h:[
+  '✝️ CHRISTIAN COUPLES ❤️ how would you answer this??',
+  '✝️ CHRISTIAN COUPLES ❤️ if talking about your faith is hard, try this…',
+  'If you’re a Christian hosting this year, this is for you']},
+ {g:'Comments',h:[
+  'Christian followers: how would YOU answer this?? ✝️🙏',
+  'this question about Jesus hits different… 👇']}
+];
+const tags=['#njsfamily','#NotJustSundays','#NJS','#comecuriousleavedifferent','#christiancouple','#christiangenz','#faithjourney','#christiancommunity','#deepquestions','#conversationgame'];
+const words=['faith-based card game','Christian couples game','deep questions for Christians','Christian friendship','icebreakers'];
+const checks=[
+ ['Content',['Subtitles','Faith in the hook','Your face + real people','A card up close','30–60 seconds','CTA: link in bio or notjustsundays.co']],
+ ['Posting',['Tag @notjustsundays / @notjustsundayss','#njsfamily + 8–12 hashtags','Question in caption','Ad codes sent']]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1400)};
+const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);say('Copied');if(el)el.classList.add('done')}catch(e){say('Select and copy it by hand')}};
+document.getElementById('hooks-list').innerHTML=hooks.map(g=>`<div class="hg"><h3>${esc(g.g)}</h3><ul>${g.h.map(h=>`<li><button type="button" class="hook" data-t="${esc(h)}"><span>${esc(h)}</span><span class="cp">Copy</span></button></li>`).join('')}</ul></div>`).join('');
+document.getElementById('kw').innerHTML=tags.map((t,i)=>`<button type="button" class="${i===0?'req':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')+words.map(w=>`<button type="button" data-t="${esc(w)}">${esc(w)}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.hook,.kw button');if(b){const cp=b.querySelector('.cp');copy(b.dataset.t,b);if(cp)cp.textContent='Copied'}});
+document.getElementById('kw-all').addEventListener('click',()=>copy(tags.join(' ')));
+const vids=[...document.querySelectorAll('.vid video')];
+const btnState=(v,on)=>{const b=v.nextElementSibling;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Mute':'Turn sound on')};
+const stop=v=>{v.pause();v.muted=true;btnState(v,false)};
+const toggle=v=>{if(!v.paused&&!v.muted){stop(v);return}vids.forEach(o=>{if(o!==v)stop(o)});v.muted=false;btnState(v,true);v.play().catch(()=>{})};
+vids.forEach(v=>{const box=v.parentElement;
+ box.addEventListener('mouseenter',()=>{v.play().catch(()=>{})});
+ box.addEventListener('mouseleave',()=>stop(v));
+ v.addEventListener('click',()=>toggle(v));
+ v.nextElementSibling.addEventListener('click',()=>toggle(v));});
+let n=0;const total=checks.reduce((a,c)=>a+c[1].length,0);
+document.getElementById('checks').innerHTML=checks.map(([h,items])=>`<p class="ck-head">${esc(h)}</p>`+items.map(it=>`<label class="check"><input type="checkbox" id="ck${n++}"><span>${esc(it)}</span></label>`).join('')).join('');
+const prog=document.getElementById('progress');
+const upd=()=>{const d=document.querySelectorAll('#checks input:checked').length;prog.textContent=d===total?'All set. Post it!':`${d} of ${total} done`};
+document.getElementById('checks').addEventListener('change',upd);upd();
+}
+</script>
+</body>
+</html>
